@@ -39,7 +39,7 @@
     "provenance": true
   },
   "devDependencies": {
-    "assemblyscript": "^0.28.10",
+    "assemblyscript": "^0.28.21",
     "ecalli": "file:../sdk-ecalli-mocks"
   }
 }

@@ -22,13 +22,13 @@ expires pastes after `TTL_SLOTS` slots.
 
 ## Storage layout
 
-| Key | Value |
-|---|---|
-| `paste:<32-byte hash>` | `PasteEntry` (8 bytes: slot u32 LE ‖ length u32 LE) |
-| `recent:<u32 LE idx>` | Ring-buffer entry: `hash ‖ slot_LE` (36 bytes), `idx = head mod RECENT_N` |
-| `expiry:<u32 LE slot>` | Packed 32-byte hashes scheduled to expire at `slot` |
-| `meta:recent_head` | Ring-buffer head counter (u32 LE) |
-| `meta:cleanup_cursor` | Highest slot whose expiry bucket has been swept (u32 LE) |
+| Key                    | Value                                                                     |
+| ---------------------- | ------------------------------------------------------------------------- |
+| `paste:<32-byte hash>` | `PasteEntry` (8 bytes: slot u32 LE ‖ length u32 LE)                       |
+| `recent:<u32 LE idx>`  | Ring-buffer entry: `hash ‖ slot_LE` (36 bytes), `idx = head mod RECENT_N` |
+| `expiry:<u32 LE slot>` | Packed 32-byte hashes scheduled to expire at `slot`                       |
+| `meta:recent_head`     | Ring-buffer head counter (u32 LE)                                         |
+| `meta:cleanup_cursor`  | Highest slot whose expiry bucket has been swept (u32 LE)                  |
 
 Constants live in `assembly/constants.ts`: `TTL_SLOTS = 1000`, `RECENT_N = 32`,
 `CLEANUP_SLOTS_PER_CALL = 8`.
