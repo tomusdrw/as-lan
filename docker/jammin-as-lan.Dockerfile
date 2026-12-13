@@ -62,9 +62,11 @@ COPY sdk                    /opt/as-lan/sdk
 
 # Build the mocks (TypeScript -> dist/) so the published-shape package
 # resolves "main": "dist/index.js" once globally installed.
+# TypeScript 7 ships its platform-specific compiler as an optional dependency.
 RUN cd /opt/as-lan/sdk-ecalli-mocks \
-    && npm ci --omit=optional \
-    && npm run build
+    && npm ci \
+    && npm run build \
+    && npm prune --omit=dev
 
 # Read assemblyscript version from sdk/package.json so the image's asc
 # matches what the SDK is tested against. --omit=dev keeps SDK devDeps
