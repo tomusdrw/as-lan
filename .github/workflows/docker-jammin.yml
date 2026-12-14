@@ -23,13 +23,13 @@ jobs:
     steps:
       - name: Checkout (release tag)
         if: github.event_name == 'release'
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.release.tag_name }}
 
       - name: Checkout (branch or PR)
         if: github.event_name != 'release'
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Compute image tags
         id: tags
